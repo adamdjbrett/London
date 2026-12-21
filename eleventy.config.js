@@ -8,7 +8,7 @@ import markdownIt from "markdown-it";
 import markdownItFootnote from "markdown-it-footnote";
 
 function registerPartials() {
-  const partialsDir = path.join(process.cwd(), "_includes", "partials");
+  const partialsDir = path.join(process.cwd(), "src", "_includes", "partials");
   if (!fs.existsSync(partialsDir)) return;
 
   const walk = (dir) => {
@@ -120,7 +120,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addCollection("posts", (collectionApi) =>
     collectionApi
-      .getFilteredByGlob("content/posts/*.{md,hbs,html}")
+      .getFilteredByGlob("src/posts/*.{md,hbs,html}")
       .sort((a, b) => b.date - a.date)
   );
 
@@ -138,9 +138,7 @@ export default function (eleventyConfig) {
 
   return {
     dir: {
-      input: "content",
-      includes: "../_includes",
-      data: "../_data",
+      input: "src",
       output: "_site"
     },
     markdownTemplateEngine: false,

@@ -5,9 +5,10 @@
   "type": "module",
   "description": "TryGhost London converted to Eleventy 3.1.5",
   "scripts": {
-    "build": "ELEVENTY_ENV=production eleventy --config=eleventy.config.js",
-    "start": "ELEVENTY_ENV=development eleventy --config=eleventy.config.js --serve --incremental",
-    "clean": "rm -rf _site"
+    "build": "ELEVENTY_ENV=production eleventy",
+    "start": "npm run dev",
+    "clean": "rm -rf _site",
+    "dev": "ELEVENTY_ENV=development eleventy --incremental --serve --port=8080"
   },
   "engines": {
     "node": ">=24",
